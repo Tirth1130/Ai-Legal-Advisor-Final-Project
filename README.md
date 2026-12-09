@@ -22,7 +22,7 @@ run.bat
 .\run.ps1
 ```
 The script will automatically detect Python, verify dependencies, free port `8005`, and open your default browser directly to:
-👉 **[http://127.0.0.1:8005/](http://127.0.0.1:8005/)**
+👉 **https://ai-legal-advisor-pro.vercel.app/**
 
 ---
 
