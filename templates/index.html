@@ -1,0 +1,3887 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Legal Advisor PRO - Statutory Intelligence & Interactive Legal Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-legal: 'Cinzel', serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --bg: #090d16;
+      --bg-surface: #0f172a;
+      --bg-card: #1e293b;
+      --bg-input: #0b1120;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-glow: rgba(59, 130, 246, 0.35);
+      --gold: #f59e0b;
+      --gold-glow: rgba(245, 158, 11, 0.28);
+      --border: #334155;
+      --border-focus: #60a5fa;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+      --shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.5), 0 8px 12px -4px rgba(0, 0, 0, 0.4);
+      --glass-bg: rgba(15, 23, 42, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.08);
+    }
+
+    /* LIGHT THEME: High-Court Executive */
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: #f1f5f9;
+      --bg-input: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-glow: rgba(29, 78, 216, 0.18);
+      --gold: #d97706;
+      --gold-glow: rgba(217, 119, 6, 0.18);
+      --border: #cbd5e1;
+      --border-focus: #3b82f6;
+      --shadow: 0 8px 20px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --glass-bg: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(0, 0, 0, 0.08);
+    }
+
+    /* AURORA THEME: Ethereal Borealis */
+    [data-theme="aurora"] {
+      --bg: #030d12;
+      --bg-surface: #061922;
+      --bg-card: #0b2432;
+      --bg-input: #04141d;
+      --text: #e0f2fe;
+      --text-muted: #67e8f9;
+      --primary: #06b6d4;
+      --primary-hover: #0891b2;
+      --primary-glow: rgba(6, 182, 212, 0.45);
+      --gold: #10b981;
+      --gold-glow: rgba(16, 185, 129, 0.4);
+      --border: #164e63;
+      --border-focus: #22d3ee;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #f43f5e;
+      --shadow: 0 12px 35px -5px rgba(2, 44, 34, 0.65), 0 8px 15px -4px rgba(6, 182, 212, 0.25);
+      --glass-bg: rgba(6, 25, 34, 0.82);
+      --glass-border: rgba(34, 211, 238, 0.18);
+    }
+
+    /* SAPPHIRE THEME: Imperial Royal Navy & Gold */
+    [data-theme="sapphire"] {
+      --bg: #060b18;
+      --bg-surface: #0a1329;
+      --bg-card: #101e3d;
+      --bg-input: #070d1d;
+      --text: #f1f5f9;
+      --text-muted: #93c5fd;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-glow: rgba(99, 102, 241, 0.4);
+      --gold: #fbbf24;
+      --gold-glow: rgba(251, 191, 36, 0.35);
+      --border: #1e293b;
+      --border-focus: #818cf8;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --shadow: 0 14px 40px -6px rgba(10, 19, 41, 0.75);
+      --glass-bg: rgba(10, 19, 41, 0.85);
+      --glass-border: rgba(99, 102, 241, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-main);
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Interactive Canvas Background */
+    #ambient-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+    }
+
+    /* Global Header & Nav */
+    header {
+      background: var(--glass-bg);
+      border-bottom: 1px solid var(--glass-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #f59e0b 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px var(--primary-glow);
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title span {
+      color: var(--gold);
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--success);
+      animation: pulseAnim 2s infinite;
+    }
+
+    @keyframes pulseAnim {
+      0% {
+        opacity: 0.5;
+        transform: scale(0.9);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.2);
+      }
+
+      100% {
+        opacity: 0.5;
+        transform: scale(0.9);
+      }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Theme Switcher 4-Pill */
+    .theme-switcher-pills {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-pill:hover {
+      color: var(--text);
+    }
+
+    .theme-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 0 12px var(--primary-glow);
+    }
+
+    /* Sound Toggle Button */
+    .btn-sound-toggle {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+
+    .btn-sound-toggle:hover {
+      color: var(--text);
+      border-color: var(--border-focus);
+    }
+
+    .btn-sound-toggle.active {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 4px 14px 4px 6px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, var(--gold), #f97316);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 0 10px var(--gold-glow);
+    }
+
+    .btn-logout {
+      background: transparent;
+      border: none;
+      color: var(--danger);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+
+    .btn-logout:hover {
+      text-decoration: underline;
+    }
+
+    /* Trust & Security Banner */
+    .trust-bar {
+      background: linear-gradient(90deg, rgba(30, 58, 138, 0.45) 0%, rgba(15, 23, 42, 0.75) 50%, rgba(30, 58, 138, 0.45) 100%);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 8px 24px;
+      font-size: 12px;
+      text-align: center;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 10;
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1.5px);
+      box-shadow: 0 6px 18px var(--primary-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-input);
+      border-color: var(--text-muted);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #000;
+      font-weight: 700;
+      box-shadow: 0 4px 14px var(--gold-glow);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1.5px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-sm {
+      padding: 6px 13px;
+      font-size: 12px;
+      border-radius: 7px;
+      width: auto;
+    }
+
+    .btn-icon {
+      padding: 8px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .input-icon-right {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Auth Cards */
+    .auth-wrapper {
+      max-width: 520px;
+      margin: 30px auto;
+    }
+
+    .auth-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 38px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+    }
+
+    .auth-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .auth-icon-badge {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      box-shadow: 0 0 18px var(--gold-glow);
+    }
+
+    .auth-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .auth-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .auth-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 20px 0;
+      color: var(--text-muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .auth-divider span {
+      padding: 0 10px;
+    }
+
+    /* Dashboard Top Banner */
+    .dashboard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: var(--glass-bg);
+      padding: 22px 28px;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .welcome-text h1 {
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .welcome-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .quick-stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 11px;
+      text-align: center;
+      min-width: 95px;
+    }
+
+    .stat-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Dashboard Grid Layout */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .dash-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Sidebar Navigation */
+    .sidebar-menu {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+    }
+
+    .nav-tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: all 0.2s;
+    }
+
+    .nav-tab-btn:hover {
+      background: var(--bg-card);
+      color: var(--text);
+      transform: translateX(3px);
+    }
+
+    .nav-tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+
+    .nav-tab-btn .badge-pill {
+      margin-left: auto;
+      background: var(--bg-input);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Content Cards */
+    .card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-title span {
+      color: var(--gold);
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Tab Sections */
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    /* Category Chips */
+    .chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1.5px);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 14px var(--primary-glow);
+    }
+
+    /* Presets */
+    .preset-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .preset-chip {
+      background: var(--bg-input);
+      border: 1px dashed var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .preset-chip:hover {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Advisor Result Card */
+    .result-wrapper {
+      display: none;
+      margin-top: 24px;
+    }
+
+    .result-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      position: relative;
+      backdrop-filter: blur(16px);
+    }
+
+    .result-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--gold), var(--success));
+    }
+
+    .result-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+    }
+
+    .tag-category {
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 5px 13px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-pill-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-risk-high {
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+      border: 1px solid #ef4444;
+    }
+
+    .badge-risk-mod {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid #f59e0b;
+    }
+
+    .badge-risk-low {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border: 1px solid #10b981;
+    }
+
+    .result-section {
+      margin-bottom: 22px;
+    }
+
+    .result-section h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .result-section p {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .result-points,
+    .result-steps {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    .result-points li,
+    .result-steps li {
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 7px;
+      color: var(--text);
+    }
+
+    .sources-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .source-tag {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Precedent Cards in Result */
+    .precedent-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .precedent-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .precedent-ratio {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    /* Interactive Follow-up Chat Area */
+    .followup-box {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .followup-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .chat-bubble {
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      max-width: 85%;
+    }
+
+    .chat-user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #fff;
+      border-bottom-right-radius: 2px;
+    }
+
+    .chat-advisor {
+      align-self: flex-start;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 2px;
+    }
+
+    /* Split-Screen Notice Drafter */
+    .drafter-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 1024px) {
+      .drafter-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .document-preview-box {
+      background: #fbfbfb;
+      color: #1c1917;
+      border: 1px solid #d6d3d1;
+      border-radius: 10px;
+      padding: 36px;
+      font-family: 'Times New Roman', serif;
+      white-space: pre-wrap;
+      font-size: 14.5px;
+      line-height: 1.65;
+      max-height: 700px;
+      overflow-y: auto;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Calculator Cards Grid */
+    .calculator-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .calc-btn-tab {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s;
+    }
+
+    .calc-btn-tab:hover {
+      color: var(--text);
+      border-color: var(--primary);
+    }
+
+    .calc-btn-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+
+    .calc-panel {
+      display: none;
+    }
+
+    .calc-panel.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .calc-output-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 20px;
+      display: none;
+    }
+
+    .calc-output-val {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 8px 0;
+    }
+
+    .calc-output-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Landmark Precedents Explorer */
+    .precedent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 18px;
+    }
+
+    .prec-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s;
+    }
+
+    .prec-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .prec-name {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .prec-cite {
+      font-size: 12px;
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .prec-ratio {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    /* Checklists */
+    .check-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .check-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .check-progress-bg {
+      height: 6px;
+      background: var(--bg-input);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .check-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      transition: width 0.3s ease;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      padding: 9px 12px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+
+    .check-item:hover {
+      background: var(--bg-surface);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      cursor: pointer;
+      accent-color: var(--success);
+    }
+
+    .check-text {
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .check-item.done .check-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Helplines Directory */
+    .helpline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .helpline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s;
+    }
+
+    .helpline-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .helpline-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 10px 0;
+      font-family: var(--font-mono);
+    }
+
+    /* Toast Notification Container */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      min-width: 280px;
+    }
+
+    .toast-success {
+      border-left: 4px solid var(--success);
+    }
+
+    .toast-error {
+      border-left: 4px solid var(--danger);
+    }
+
+    .toast-info {
+      border-left: 4px solid var(--primary);
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Footer */
+    footer {
+      background: var(--glass-bg);
+      border-top: 1px solid var(--glass-border);
+      padding: 22px 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: auto;
+      position: relative;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+    }
+  </style>
+</head>
+
+<body data-theme="dark">
+
+  <!-- Interactive Ambient Canvas Background -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container"></div>
+
+  <!-- Top Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="navigate('dashboard'); return false;">
+        <div class="brand-icon">
+          <!-- Gilded Scales of Justice Logo -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+            <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+            <path d="M7 21h10" />
+            <path d="M12 3v18" />
+            <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">AI Legal Advisor <span>PRO</span></div>
+          <div class="brand-subtitle">
+            <span class="pulse-dot"></span>
+            Statutory Intelligence & Client Workspace
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <!-- 4-Way Professional Theme Switcher -->
+        <div class="theme-switcher-pills">
+          <button type="button" class="theme-pill active" id="pill-dark" onclick="setTheme('dark')"
+            title="Cyber Onyx Dark Theme">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <span>Dark</span>
+          </button>
+          <button type="button" class="theme-pill" id="pill-light" onclick="setTheme('light')"
+            title="Court Executive Light Theme">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="5" />
+              <path
+                d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" />
+            </svg>
+            <span>Light</span>
+          </button>
+          <button type="button" class="theme-pill" id="pill-aurora" onclick="setTheme('aurora')"
+            title="Ethereal Borealis Theme">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path
+                d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
+            </svg>
+            <span>Aurora</span>
+          </button>
+          <button type="button" class="theme-pill" id="pill-sapphire" onclick="setTheme('sapphire')"
+            title="Imperial Royal Sapphire Theme">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <span>Sapphire</span>
+          </button>
+        </div>
+
+
+
+        <!-- Unauthenticated links -->
+        <div id="nav-auth-links" style="display: flex; gap: 8px;">
+          <button class="btn btn-secondary btn-sm" onclick="navigate('signin')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            Sign In
+          </button>
+          <button class="btn btn-primary btn-sm" onclick="navigate('signup')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <line x1="19" y1="8" x2="19" y2="14" />
+              <line x1="22" y1="11" x2="16" y2="11" />
+            </svg>
+            Sign Up Free
+          </button>
+        </div>
+
+        <!-- Authenticated User Profile Pill -->
+        <div id="nav-user-profile" style="display: none;">
+          <div class="user-pill">
+            <div class="avatar" id="user-avatar">A</div>
+            <div>
+              <span id="user-display-name">Advocate Alex</span>
+            </div>
+            <button class="btn-logout" onclick="handleLogout()" title="Sign Out">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Security & Trust Bar -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+      <span><strong>256-bit PBKDF2</strong> Cryptographic Security</span>
+    </div>
+    <div class="trust-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+        <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+        <path d="M7 21h10" />
+        <path d="M12 3v18" />
+      </svg>
+      <span>Bharatiya Nyaya Sanhita (BNS 2023) & Central Acts</span>
+    </div>
+    <div class="trust-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+      </svg>
+      <span>10 Statutory Notice Drafters & 5 Legal Calculators</span>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ============================================================== -->
+    <!-- VIEW 1: SIGN UP                                                -->
+    <!-- ============================================================== -->
+    <div id="view-signup" class="view">
+      <div class="auth-wrapper">
+        <div class="auth-card">
+          <div class="auth-header">
+            <div class="auth-icon-badge">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <line x1="19" y1="8" x2="19" y2="14" />
+                <line x1="22" y1="11" x2="16" y2="11" />
+              </svg>
+            </div>
+            <h2 class="auth-title">Create Secure Account</h2>
+            <p class="auth-desc">Join AI Legal Advisor for statutory research, dossier & drafting</p>
+          </div>
+
+          <form id="signup-form" onsubmit="handleSignup(event)">
+            <div class="form-group">
+              <label class="form-label" for="signup-name">Full Legal Name</label>
+              <input type="text" id="signup-name" class="form-input" placeholder="e.g. Rahul Sharma" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="signup-email">Email Address</label>
+              <input type="email" id="signup-email" class="form-input" placeholder="name@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="signup-role">Your Role / Primary Interest</label>
+              <select id="signup-role" class="form-select">
+                <option value="Citizen / Individual">Citizen / Individual Seeking Advice</option>
+                <option value="Tenant / Landlord">Tenant or Landlord (Tenancy Matters)</option>
+                <option value="Employee / Contractor">Employee or Contractor (Salary & Workplace)</option>
+                <option value="Consumer & Shopper">Consumer & Shopper (Defects & Refunds)</option>
+                <option value="Startup Founder / Business">Startup Founder / MSME Owner</option>
+                <option value="Advocate / Legal Professional">Advocate / Law Student</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="signup-password">Create Password (Min 6 chars)</label>
+              <input type="password" id="signup-password" class="form-input" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <span>Register Account</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            Already have an account? <a href="#signin" onclick="navigate('signin'); return false;">Sign In here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- VIEW 2: SIGN IN                                                -->
+    <!-- ============================================================== -->
+    <div id="view-signin" class="view">
+      <div class="auth-wrapper">
+        <div class="auth-card">
+          <div class="auth-header">
+            <div class="auth-icon-badge">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+            <h2 class="auth-title">Welcome Back</h2>
+            <p class="auth-desc">Sign in to your legal dossier, calculations & drafts</p>
+          </div>
+
+          <form id="signin-form" onsubmit="handleSignin(event)">
+            <div class="form-group">
+              <label class="form-label" for="signin-email">Email Address</label>
+              <input type="email" id="signin-email" class="form-input" placeholder="name@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="signin-password">Password</label>
+              <input type="password" id="signin-password" class="form-input" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <span>Sign In</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+          </form>
+
+          <div class="auth-divider">
+            <span>Or Quick Access</span>
+          </div>
+
+          <!-- 1-Click Instant Demo Login -->
+          <button type="button" class="btn btn-gold" style="width: 100%;" onclick="loginDemoAccount()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+            1-Click Demo Login (Advocate Alex)
+          </button>
+
+          <div class="auth-footer">
+            Don't have an account yet? <a href="#signup" onclick="navigate('signup'); return false;">Create free
+              account</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- VIEW 3: FULL DASHBOARD                                         -->
+    <!-- ============================================================== -->
+    <div id="view-dashboard" class="view">
+
+      <!-- Top Dashboard Header & Stats -->
+      <div class="dashboard-top">
+        <div class="welcome-text">
+          <h1>Welcome, <span id="dash-user-name" style="color: var(--primary);">Advocate Alex</span> ⚖️</h1>
+          <p id="dash-user-role">Role: Legal Researcher & Citizen • 256-bit PBKDF2 Session Active</p>
+        </div>
+        <div class="quick-stats">
+          <div class="stat-badge">
+            <div class="stat-val" id="stat-topics-count">55+</div>
+            <div class="stat-lbl">Statutory Topics</div>
+          </div>
+          <div class="stat-badge">
+            <div class="stat-val" id="stat-precedents-count">10</div>
+            <div class="stat-lbl">Landmark Cases</div>
+          </div>
+          <div class="stat-badge">
+            <div class="stat-val" id="stat-cases-count">2</div>
+            <div class="stat-lbl">Saved Cases</div>
+          </div>
+          <div class="stat-badge">
+            <div class="stat-val" id="stat-bookmarks-count">0</div>
+            <div class="stat-lbl">Bookmarks</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Grid: Sidebar Menu + Active Tab -->
+      <div class="dash-grid">
+
+        <!-- Sidebar Navigation Menu -->
+        <aside class="sidebar-menu">
+          <button class="nav-tab-btn active" onclick="switchSection('section-advisor', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+              <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+              <path d="M7 21h10" />
+              <path d="M12 3v18" />
+              <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+            </svg>
+            <span>AI Legal Advisor</span>
+          </button>
+
+          <button class="nav-tab-btn" onclick="switchSection('section-precedents', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+            </svg>
+            <span>Case Precedents Hub</span>
+            <span class="badge-pill" id="badge-prec">10</span>
+          </button>
+
+          <button class="nav-tab-btn" onclick="switchSection('section-calculators', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <line x1="8" y1="12" x2="16" y2="12" />
+              <line x1="12" y1="8" x2="12" y2="16" />
+              <line x1="8" y1="18" x2="16" y2="18" />
+            </svg>
+            <span>Legal Calculators</span>
+            <span class="badge-pill">5</span>
+          </button>
+
+          <button class="nav-tab-btn" onclick="switchSection('section-drafter', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <span>Legal Notice Drafter</span>
+            <span class="badge-pill">10</span>
+          </button>
+
+          <button class="nav-tab-btn" onclick="switchSection('section-explorer', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
+              <path d="M6 6h10M6 10h10" />
+            </svg>
+            <span>Statutes & Topics</span>
+            <span class="badge-pill" id="badge-topics">55</span>
+          </button>
+
+          <button class="nav-tab-btn" onclick="switchSection('section-checklists', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span>Rights Checklists</span>
+          </button>
+
+          <button class="nav-tab-btn" onclick="switchSection('section-helplines', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>Emergency Helplines</span>
+          </button>
+
+          <button class="nav-tab-btn" onclick="switchSection('section-dossier', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+            </svg>
+            <span>My Dossier & Vault</span>
+            <span class="badge-pill" id="badge-saved-cases">2</span>
+          </button>
+
+          <button class="nav-tab-btn" onclick="switchSection('section-settings', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Security & Audit</span>
+          </button>
+        </aside>
+
+        <!-- Main Tab Content Area -->
+        <div class="tab-content-area">
+
+          <!-- ---------------------------------------------------- -->
+          <!-- TAB 1: AI LEGAL ADVISOR & CASE ANALYZER              -->
+          <!-- ---------------------------------------------------- -->
+          <div id="section-advisor" class="tab-section active">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2">
+                      <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                      <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                      <path d="M7 21h10" />
+                      <path d="M12 3v18" />
+                    </svg>
+                    <span>Statutory Legal Case Analyzer</span>
+                  </div>
+                  <div class="card-subtitle">Select domain or leave as All to enable cross-statute intelligence</div>
+                </div>
+              </div>
+
+              <!-- Category Filter Chips -->
+              <div class="chips-grid" id="category-chips">
+                <div class="chip active" onclick="setCategory('All', this)">All Categories</div>
+                <div class="chip" onclick="setCategory('Property Law', this)">Property Law</div>
+                <div class="chip" onclick="setCategory('Contract Law', this)">Contract Law</div>
+                <div class="chip" onclick="setCategory('Employment & Labour Law', this)">Employment & Labour</div>
+                <div class="chip" onclick="setCategory('Consumer Protection Law', this)">Consumer Protection</div>
+                <div class="chip" onclick="setCategory('Family & Matrimonial Law', this)">Family Law</div>
+                <div class="chip" onclick="setCategory('Cyber Law & Digital Fraud', this)">Cyber & Fraud</div>
+                <div class="chip" onclick="setCategory('Criminal Law & Police Procedures', this)">Criminal & BNS 2023
+                </div>
+                <div class="chip" onclick="setCategory('Corporate, Startup & Business Law', this)">Corporate & MSME
+                </div>
+                <div class="chip" onclick="setCategory('Intellectual Property Rights (IPR)', this)">IPR & Trademarks
+                </div>
+                <div class="chip" onclick="setCategory('Constitutional & Civil Rights', this)">Constitutional & RTI
+                </div>
+                <div class="chip" onclick="setCategory('Tax, Insurance & Motor Accidents', this)">Tax & Motor Accident
+                </div>
+              </div>
+
+              <!-- Quick Presets -->
+              <div class="preset-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+                Popular Inquiries:
+              </div>
+              <div class="preset-chips">
+                <div class="preset-chip"
+                  onclick="usePrompt('Can my landlord arbitrarily deduct money from my security deposit for repainting?')">
+                  Security deposit deduction for painting?</div>
+                <div class="preset-chip"
+                  onclick="usePrompt('My employer withheld 2 months salary after I resigned. What legal action can I take?')">
+                  Employer withheld 2 months salary?</div>
+                <div class="preset-chip"
+                  onclick="usePrompt('What is the mandatory legal procedure and timeline if a cheque bounces (Section 138)?')">
+                  Cheque bounce 30-day notice timeline?</div>
+                <div class="preset-chip"
+                  onclick="usePrompt('Someone stole money via fraudulent UPI. What immediate golden hour steps must I take?')">
+                  UPI fraud golden hour recovery 1930?</div>
+                <div class="preset-chip"
+                  onclick="usePrompt('What are my rights if police stop or attempt to arrest me under BNSS 2023?')">
+                  Arrest rights under D.K. Basu & BNSS?</div>
+                <div class="preset-chip"
+                  onclick="usePrompt('How do I claim compensation for delayed possession of flat from builder under RERA?')">
+                  RERA compensation for delayed flat?</div>
+              </div>
+
+              <!-- Legal Inquiry Input Area -->
+              <div class="form-group">
+                <label class="form-label" for="legal-query">Enter Your Legal Inquiry or Case Facts</label>
+                <textarea id="legal-query" class="form-textarea" rows="4"
+                  placeholder="Describe your legal situation in detail (e.g. 'I bought an LED TV online that stopped working within 10 days. The seller and platform refuse a refund. What are my rights under Consumer Protection Act?')..."></textarea>
+              </div>
+
+              <div
+                style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="font-size: 13px; color: var(--text-muted);">Jurisdiction:</span>
+                  <select id="jurisdiction-select" class="form-select"
+                    style="width: auto; padding: 6px 12px; font-size: 13px;">
+                    <option value="India / Central Legislation">India (Central Acts, BNS & BNSS 2023)</option>
+                    <option value="State Specific & Local Tribunals">State Specific & Local Tribunals</option>
+                  </select>
+                </div>
+
+                <button class="btn btn-primary" id="btn-analyze" onclick="handleAnalyzeLegalQuery()">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                  </svg>
+                  <span>Analyze Statutory Rights</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Analysis Result Card -->
+            <div id="result-wrapper" class="result-wrapper">
+              <div class="result-card">
+                <div class="result-toolbar">
+                  <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <span class="tag-category" id="res-cat">Property Law</span>
+                    <span class="badge-pill-tag badge-risk-mod" id="res-risk">Risk: Moderate</span>
+                    <span class="badge-pill-tag"
+                      style="background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border);"
+                      id="res-limitation">Limitation: 3 Years</span>
+                  </div>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button class="btn btn-secondary btn-sm" onclick="saveCurrentResultToDossier()">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                        <polyline points="17 21 17 13 7 13 7 21" />
+                      </svg>
+                      Save to Dossier
+                    </button>
+                    <button class="btn btn-secondary btn-sm" onclick="exportResultMarkdown()">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                      </svg>
+                      Export (.md)
+                    </button>
+                    <button class="btn btn-secondary btn-sm" onclick="window.print()">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polyline points="6 9 6 2 18 2 18 9" />
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                        <rect width="12" height="8" x="6" y="14" />
+                      </svg>
+                      Print
+                    </button>
+                  </div>
+                </div>
+
+                <div class="result-section">
+                  <h3>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="12" y1="16" x2="12" y2="12" />
+                      <line x1="12" y1="8" x2="12.01" y2="8" />
+                    </svg>
+                    Plain Language Explanation:
+                  </h3>
+                  <p id="res-simple"></p>
+                </div>
+
+                <div class="result-section">
+                  <h3>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                    </svg>
+                    Statutory Legal Opinion:
+                  </h3>
+                  <p id="res-answer" style="white-space: pre-line;"></p>
+                </div>
+
+                <div class="result-section">
+                  <h3>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M9 11l3 3L22 4" />
+                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                    </svg>
+                    Important Legal Safeguards:
+                  </h3>
+                  <ul class="result-points" id="res-points"></ul>
+                </div>
+
+                <div class="result-section">
+                  <h3>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                    </svg>
+                    Recommended Action Plan:
+                  </h3>
+                  <ol class="result-steps" id="res-steps"></ol>
+                </div>
+
+                <!-- Relevant Landmark Precedents -->
+                <div class="result-section" id="res-precedents-section">
+                  <h3>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
+                    Relevant Landmark Precedents:
+                  </h3>
+                  <div id="res-precedents-container"></div>
+                </div>
+
+                <div class="result-section">
+                  <h3>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
+                    </svg>
+                    Governing Statutes & Sections:
+                  </h3>
+                  <div class="sources-list" id="res-sources"></div>
+                </div>
+
+                <!-- Interactive Follow-Up Chat Conversation -->
+                <div class="followup-box">
+                  <h3
+                    style="font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                      stroke-width="2">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                    Ask Follow-Up Question Regarding This Case:
+                  </h3>
+                  <div class="followup-feed" id="followup-feed"></div>
+                  <div style="display: flex; gap: 10px;">
+                    <input type="text" id="followup-input" class="form-input"
+                      placeholder="e.g. 'What specific documents must I attach?' or 'How much are the court fees?'"
+                      onkeydown="if(event.key==='Enter') sendFollowupQuestion()">
+                    <button class="btn btn-primary" style="width: auto;" onclick="sendFollowupQuestion()">
+                      <span>Send</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ---------------------------------------------------- -->
+          <!-- TAB 2: LANDMARK CASE PRECEDENTS HUB                  -->
+          <!-- ---------------------------------------------------- -->
+          <div id="section-precedents" class="tab-section">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
+                    <span>Landmark Precedents & Case Law Library</span>
+                  </div>
+                  <div class="card-subtitle">Search authoritative judgments of Supreme Court of India with ratios, facts
+                    and practical application</div>
+                </div>
+              </div>
+
+              <!-- Search Bar -->
+              <div class="form-group" style="margin-bottom: 20px;">
+                <input type="text" id="search-precedents" class="form-input"
+                  placeholder="Search case name, citation, or topic (e.g. 'D.K. Basu', 'Puttaswamy', 'Sarla Verma', 'Vineeta Sharma')..."
+                  oninput="filterPrecedentsList()">
+              </div>
+
+              <div class="precedent-grid" id="precedents-catalog"></div>
+            </div>
+          </div>
+
+
+          <!-- ---------------------------------------------------- -->
+          <!-- TAB 3: LEGAL CALCULATORS SUITE                       -->
+          <!-- ---------------------------------------------------- -->
+          <div id="section-calculators" class="tab-section">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2">
+                      <rect width="18" height="18" x="3" y="3" rx="2" />
+                      <line x1="8" y1="12" x2="16" y2="12" />
+                      <line x1="12" y1="8" x2="12" y2="16" />
+                      <line x1="8" y1="18" x2="16" y2="18" />
+                    </svg>
+                    <span>Statutory Legal Calculators Suite</span>
+                  </div>
+                  <div class="card-subtitle">Automated computation based on central acts, statutory caps & judicial
+                    formulas</div>
+                </div>
+              </div>
+
+              <!-- Calculator Selection Tabs -->
+              <div class="calculator-tabs">
+                <button class="calc-btn-tab active" onclick="switchCalculator('calc-gratuity', this)">Gratuity
+                  Calculator</button>
+                <button class="calc-btn-tab" onclick="switchCalculator('calc-cheque', this)">Cheque Bounce
+                  Limitation</button>
+                <button class="calc-btn-tab" onclick="switchCalculator('calc-tenant', this)">Tenant Deposit
+                  Settlement</button>
+                <button class="calc-btn-tab" onclick="switchCalculator('calc-mact', this)">MACT Accident
+                  Compensation</button>
+                <button class="calc-btn-tab" onclick="switchCalculator('calc-pecuniary', this)">Court Fee &
+                  Jurisdiction</button>
+              </div>
+
+              <!-- 1. Gratuity Calculator -->
+              <div id="calc-gratuity" class="calc-panel active">
+                <div style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px;">
+                  Under Payment of Gratuity Act 1972: <code>(15 × Last Drawn Basic+DA × Tenure) ÷ 26</code>. Minimum 5
+                  years continuous service required. Tax-free ceiling: ₹20 Lakhs.
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                  <div class="form-group">
+                    <label class="form-label" for="grat-salary">Last Drawn Monthly Basic + DA (₹)</label>
+                    <input type="number" id="grat-salary" class="form-input" placeholder="e.g. 65000" value="65000">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="grat-years">Completed Years of Service</label>
+                    <input type="number" id="grat-years" class="form-input" placeholder="e.g. 6.5" value="6" step="0.5">
+                  </div>
+                </div>
+                <button class="btn btn-primary" onclick="runGratuityCalculation()">Calculate Gratuity</button>
+                <div id="grat-output" class="calc-output-box"></div>
+              </div>
+
+              <!-- 2. Cheque Bounce Limitation Calculator -->
+              <div id="calc-cheque" class="calc-panel">
+                <div style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px;">
+                  Computes mandatory milestones under Section 138 of Negotiable Instruments Act: 3-month cheque
+                  presentation, 30-day notice window, 15-day cure, and 30-day court filing deadline.
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                  <div class="form-group">
+                    <label class="form-label" for="chk-cheque-date">Cheque Date</label>
+                    <input type="date" id="chk-cheque-date" class="form-input">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="chk-memo-date">Bank Return Memo Date</label>
+                    <input type="date" id="chk-memo-date" class="form-input">
+                  </div>
+                </div>
+                <button class="btn btn-primary" onclick="runChequeBounceCalculation()">Calculate Limitation
+                  Timeline</button>
+                <div id="chk-output" class="calc-output-box"></div>
+              </div>
+
+              <!-- 3. Tenant Settlement Calculator -->
+              <div id="calc-tenant" class="calc-panel">
+                <div style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px;">
+                  Calculates pro-rata rent deductions, notice period adjustments, and lawful deposit refund under
+                  Transfer of Property Act.
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+                  <div class="form-group">
+                    <label class="form-label" for="ten-rent">Monthly Rent (₹)</label>
+                    <input type="number" id="ten-rent" class="form-input" value="25000">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="ten-deposit">Security Deposit Paid (₹)</label>
+                    <input type="number" id="ten-deposit" class="form-input" value="75000">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="ten-unpaid">Unpaid Utilities / Actual Damage (₹)</label>
+                    <input type="number" id="ten-unpaid" class="form-input" value="2000">
+                  </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                  <div class="form-group">
+                    <label class="form-label" for="ten-given">Notice Days Actually Given</label>
+                    <input type="number" id="ten-given" class="form-input" value="30">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="ten-required">Required Notice Days in Agreement</label>
+                    <input type="number" id="ten-required" class="form-input" value="30">
+                  </div>
+                </div>
+                <button class="btn btn-primary" onclick="runTenantCalculation()">Calculate Refundable Balance</button>
+                <div id="ten-output" class="calc-output-box"></div>
+              </div>
+
+              <!-- 4. MACT Accident Compensation Calculator -->
+              <div id="calc-mact" class="calc-panel">
+                <div style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px;">
+                  Calculates structured financial dependency compensation per Sarla Verma (2009) & Pranay Sethi (2017)
+                  Supreme Court multipliers.
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+                  <div class="form-group">
+                    <label class="form-label" for="mact-age">Victim Age</label>
+                    <input type="number" id="mact-age" class="form-input" value="32">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="mact-income">Monthly Income (₹)</label>
+                    <input type="number" id="mact-income" class="form-input" value="50000">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="mact-dependents">Number of Dependents</label>
+                    <input type="number" id="mact-dependents" class="form-input" value="3">
+                  </div>
+                </div>
+                <button class="btn btn-primary" onclick="runMactCalculation()">Calculate MACT Award Estimate</button>
+                <div id="mact-output" class="calc-output-box"></div>
+              </div>
+
+              <!-- 5. Pecuniary Jurisdiction Calculator -->
+              <div id="calc-pecuniary" class="calc-panel">
+                <div style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px;">
+                  Determines whether your claim falls under District Consumer Commission, State Commission, or National
+                  NCDRC under CPA 2019.
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pec-amount">Total Value of Goods / Service Claim (₹)</label>
+                  <input type="number" id="pec-amount" class="form-input" value="2500000" placeholder="e.g. 2500000">
+                </div>
+                <button class="btn btn-primary" onclick="runPecuniaryCalculation()">Evaluate Competent Court
+                  Tier</button>
+                <div id="pec-output" class="calc-output-box"></div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ---------------------------------------------------- -->
+          <!-- TAB 4: LEGAL NOTICE DRAFTER STUDIO                   -->
+          <!-- ---------------------------------------------------- -->
+          <div id="section-drafter" class="tab-section">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2">
+                      <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                      <polyline points="14 2 14 8 20 8" />
+                    </svg>
+                    <span>Statutory Legal Notice Drafter Studio</span>
+                  </div>
+                  <div class="card-subtitle">Real-time split-screen document drafting with formal legal letterhead
+                    formatting</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="template-select">Select Notice Template</label>
+                <select id="template-select" class="form-select" onchange="loadSelectedTemplateForm()">
+                  <option value="tenancy_deposit">1. Tenancy Security Deposit Refund Demand Notice (TPA Sec 108)
+                  </option>
+                  <option value="salary_recovery">2. Unpaid Salary & Relieving Certificate Notice (Wages Act)</option>
+                  <option value="cheque_bounce">3. Section 138 Cheque Bounce Statutory Demand Notice (NI Act)</option>
+                  <option value="consumer_defect">4. Defective Goods & Service Deficiency Notice (CPA 2019)</option>
+                  <option value="contract_breach">5. Breach of Contract & Commercial Damages Notice (Contract Act)
+                  </option>
+                  <option value="cease_desist">6. Cease and Desist Notice for Defamation & Harassment (BNS 356)</option>
+                  <option value="tenant_eviction">7. Landlord's Statutory Notice to Vacate Premises (TPA Sec 106)
+                  </option>
+                  <option value="rti_application">8. Formal Section 6(1) Right to Information (RTI) Application</option>
+                  <option value="nda_agreement">9. Mutual Non-Disclosure & Confidentiality Agreement (NDA)</option>
+                  <option value="insurance_grievance">10. Escalation Notice for Rejection of Insurance Claim (Ombudsman)
+                  </option>
+                </select>
+              </div>
+
+              <div class="drafter-split">
+                <!-- Left: Dynamic Form Fields -->
+                <div>
+                  <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 14px; color: var(--gold);">Enter Notice
+                    Particulars:</h3>
+                  <div id="drafter-form-fields"></div>
+                  <button class="btn btn-primary" style="width: 100%; margin-top: 14px;"
+                    onclick="renderDraftedDocument()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 20h9" />
+                      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                    </svg>
+                    <span>Update Document Preview</span>
+                  </button>
+                </div>
+
+                <!-- Right: Real-time Formatted Legal Canvas -->
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                    <h3 style="font-size: 15px; font-weight: 700; color: var(--gold);">Formal Legal Letterhead Preview:
+                    </h3>
+                    <div style="display: flex; gap: 6px;">
+                      <button class="btn btn-secondary btn-sm" onclick="copyDraftedDocument()">Copy</button>
+                      <button class="btn btn-secondary btn-sm" onclick="saveDraftToVault()">Save Draft</button>
+                      <button class="btn btn-secondary btn-sm" onclick="downloadDraftTxt()">Download</button>
+                    </div>
+                  </div>
+                  <div class="document-preview-box" id="document-preview-box">Select a template and fill in particulars
+                    to preview statutory draft.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ---------------------------------------------------- -->
+          <!-- TAB 5: STATUTES & TOPICS KNOWLEDGE HUB               -->
+          <!-- ---------------------------------------------------- -->
+          <div id="section-explorer" class="tab-section">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2">
+                      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
+                    </svg>
+                    <span>Statutes, Codes & Curated Topics Hub</span>
+                  </div>
+                  <div class="card-subtitle">Search over 55+ statutory legal topics across 11 major legal domains</div>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 20px;">
+                <input type="text" id="search-topics-input" class="form-input"
+                  placeholder="Type keywords (e.g. 'RTI', 'deposit', 'posh', 'bns', 'cheating', 'gratuity')..."
+                  oninput="filterTopicsList()">
+              </div>
+
+              <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px;"
+                id="topics-cards-container"></div>
+            </div>
+          </div>
+
+
+          <!-- ---------------------------------------------------- -->
+          <!-- TAB 6: RIGHTS CHECKLISTS                             -->
+          <!-- ---------------------------------------------------- -->
+          <div id="section-checklists" class="tab-section">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                    <span>Interactive Statutory Rights Checklists</span>
+                  </div>
+                  <div class="card-subtitle">Track due process compliance during police checks, moves, and workplace
+                    disputes</div>
+                </div>
+              </div>
+
+              <!-- Checklist 1: Police & Arrest -->
+              <div class="check-card" id="chk-group-police">
+                <div class="check-header">
+                  <div style="font-weight: 700; font-size: 16px;">Police Stop, Interrogation & Arrest Rights (D.K. Basu
+                    / BNSS)</div>
+                  <span id="chk-police-count" style="font-size: 13px; color: var(--gold); font-weight: 700;">0 / 5
+                    Completed</span>
+                </div>
+                <div class="check-progress-bg">
+                  <div class="check-progress-fill" id="chk-police-bar"></div>
+                </div>
+                <div class="check-item" onclick="toggleCheckItem(this, 'police')">
+                  <input type="checkbox">
+                  <div class="check-text">Officer is in uniform and displaying legible name badge and designation (D.K.
+                    Basu).</div>
+                </div>
+                <div class="check-item" onclick="toggleCheckItem(this, 'police')">
+                  <input type="checkbox">
+                  <div class="check-text">For offences punishable up to 7 years, served Section 35(3) BNSS Appearance
+                    Notice instead of automatic arrest.</div>
+                </div>
+                <div class="check-item" onclick="toggleCheckItem(this, 'police')">
+                  <input type="checkbox">
+                  <div class="check-text">Written Arrest Memo prepared on the spot and signed by a family member or
+                    respectable local witness.</div>
+                </div>
+                <div class="check-item" onclick="toggleCheckItem(this, 'police')">
+                  <input type="checkbox">
+                  <div class="check-text">Right exercised to inform a friend or relative within 8 to 12 hours of
+                    detention (Section 36 BNSS).</div>
+                </div>
+                <div class="check-item" onclick="toggleCheckItem(this, 'police')">
+                  <input type="checkbox">
+                  <div class="check-text">Mandatory production before the Judicial Magistrate within 24 hours of arrest
+                    (Article 22).</div>
+                </div>
+              </div>
+
+              <!-- Checklist 2: Tenant Move-Out -->
+              <div class="check-card" id="chk-group-tenant">
+                <div class="check-header">
+                  <div style="font-weight: 700; font-size: 16px;">Tenant Security Deposit Handover & Move-Out Protocol
+                  </div>
+                  <span id="chk-tenant-count" style="font-size: 13px; color: var(--gold); font-weight: 700;">0 / 4
+                    Completed</span>
+                </div>
+                <div class="check-progress-bg">
+                  <div class="check-progress-fill" id="chk-tenant-bar"></div>
+                </div>
+                <div class="check-item" onclick="toggleCheckItem(this, 'tenant')">
+                  <input type="checkbox">
+                  <div class="check-text">Formal notice served in writing as per agreement (30 days prior).</div>
+                </div>
+                <div class="check-item" onclick="toggleCheckItem(this, 'tenant')">
+                  <input type="checkbox">
+                  <div class="check-text">Final electricity, gas, and water meter readings photographed with timestamps.
+                  </div>
+                </div>
+                <div class="check-item" onclick="toggleCheckItem(this, 'tenant')">
+                  <input type="checkbox">
+                  <div class="check-text">Joint walk-through inspection conducted and signed Key Handover Receipt
+                    obtained.</div>
+                </div>
+                <div class="check-item" onclick="toggleCheckItem(this, 'tenant')">
+                  <input type="checkbox">
+                  <div class="check-text">Full deposit refund timeline agreed in writing (within 15-30 days per Transfer
+                    of Property Act).</div>
+                </div>
+              </div>
+
+              <!-- Checklist 3: Cyber Fraud Golden Hour -->
+              <div class="check-card" id="chk-group-cyber">
+                <div class="check-header">
+                  <div style="font-weight: 700; font-size: 16px;">UPI & Banking Fraud Golden Hour Recovery Checklist
+                  </div>
+                  <span id="chk-cyber-count" style="font-size: 13px; color: var(--gold); font-weight: 700;">0 / 4
+                    Completed</span>
+                </div>
+                <div class="check-progress-bg">
+                  <div class="check-progress-fill" id="chk-cyber-bar"></div>
+                </div>
+                <div class="check-item" onclick="toggleCheckItem(this, 'cyber')">
+                  <input type="checkbox">
+                  <div class="check-text">Called 1930 within the first 2-4 hours to trigger inter-bank account freeze on
+                    recipient wallet.</div>
+                </div>
+                <div class="check-item" onclick="toggleCheckItem(this, 'cyber')">
+                  <input type="checkbox">
+                  <div class="check-text">Blocked net banking, debit cards, and UPI VPA via bank mobile app or helpline.
+                  </div>
+                </div>
+                <div class="check-item" onclick="toggleCheckItem(this, 'cyber')">
+                  <input type="checkbox">
+                  <div class="check-text">Reported in writing to home bank within 72 hours claiming RBI Zero Liability
+                    protection.</div>
+                </div>
+                <div class="check-item" onclick="toggleCheckItem(this, 'cyber')">
+                  <input type="checkbox">
+                  <div class="check-text">Registered formal cyber complaint on cybercrime.gov.in and retained
+                    acknowledgement number.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ---------------------------------------------------- -->
+          <!-- TAB 7: EMERGENCY HELPLINES DIRECTORY                 -->
+          <!-- ---------------------------------------------------- -->
+          <div id="section-helplines" class="tab-section">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2">
+                      <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    <span>Emergency Helplines & Sovereign Portals</span>
+                  </div>
+                  <div class="card-subtitle">Instant dial numbers & direct government grievance portals</div>
+                </div>
+              </div>
+
+              <div class="helpline-grid" id="helplines-container"></div>
+            </div>
+          </div>
+
+
+          <!-- ---------------------------------------------------- -->
+          <!-- TAB 8: USER DOSSIER & VAULT                          -->
+          <!-- ---------------------------------------------------- -->
+          <div id="section-dossier" class="tab-section">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2">
+                      <path
+                        d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+                    </svg>
+                    <span>Client Case Dossier & Research Vault</span>
+                  </div>
+                  <div class="card-subtitle">Permanent cryptographic storage for analyzed opinions, drafted notices, and
+                    bookmarks</div>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <button class="btn btn-secondary btn-sm" onclick="exportDossierJson()">Export All (JSON)</button>
+                </div>
+              </div>
+
+              <!-- Vault Tabs -->
+              <div
+                style="display: flex; gap: 10px; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+                <button class="btn btn-primary btn-sm" id="vault-tab-cases" onclick="switchVaultSubTab('cases')">Saved
+                  Opinions</button>
+                <button class="btn btn-secondary btn-sm" id="vault-tab-drafts"
+                  onclick="switchVaultSubTab('drafts')">Drafted Notices</button>
+                <button class="btn btn-secondary btn-sm" id="vault-tab-bookmarks"
+                  onclick="switchVaultSubTab('bookmarks')">Bookmarked Precedents</button>
+                <button class="btn btn-secondary btn-sm" id="vault-tab-calcs" onclick="switchVaultSubTab('calcs')">Saved
+                  Calculations</button>
+              </div>
+
+              <div id="vault-content-container"></div>
+            </div>
+          </div>
+
+
+          <!-- ---------------------------------------------------- -->
+          <!-- TAB 9: SECURITY, SETTINGS & AUDIT LOGS               -->
+          <!-- ---------------------------------------------------- -->
+          <div id="section-settings" class="tab-section">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2">
+                      <circle cx="12" cy="12" r="3" />
+                      <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                    <span>Security, Cryptography & Audit Trail</span>
+                  </div>
+                  <div class="card-subtitle">Manage session tokens, update password & view audit activities</div>
+                </div>
+              </div>
+
+              <!-- Password Management Form -->
+              <div style="max-width: 500px; margin-bottom: 30px;">
+                <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 12px; color: var(--gold);">Update Account
+                  Password:</h3>
+                <form onsubmit="handleChangePassword(event)">
+                  <div class="form-group">
+                    <label class="form-label" for="curr-pass">Current Password</label>
+                    <input type="password" id="curr-pass" class="form-input" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="new-pass">New Password (Min 6 chars)</label>
+                    <input type="password" id="new-pass" class="form-input" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Update Password</button>
+                </form>
+              </div>
+
+              <!-- Audit Logs Table -->
+              <div>
+                <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 12px; color: var(--gold);">Recent Security
+                  Audit Logs:</h3>
+                <div id="audit-logs-container"
+                  style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 16px;">
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer>
+    <div
+      style="max-width: 1440px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+      <div>
+        <strong>AI Legal Advisor PRO</strong> • Full-Stack Statutory Workspace • v3.0.0
+      </div>
+      <div style="font-size: 11.5px;">
+        Grounded in Bharatiya Nyaya Sanhita (BNS 2023), BNSS 2023, BSA 2023 & Central Enactments
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==============================================================
+    // APPLICATION STATE & AUDIO SYNTHESIZER
+    // ==============================================================
+    // Automatic API Base detection: handles same-origin hosting (any port / Codespaces), file:/// protocol, and Live Server previews
+    const API_BASE = (window.location.protocol === 'file:' || ['5500', '5501', '3000', '5173'].includes(window.location.port))
+      ? 'http://127.0.0.1:8005'
+      : '';
+    let currentAuthToken = localStorage.getItem("legal_advisor_token") || "";
+    let currentUser = null;
+    let selectedCategory = "All";
+    let activeLegalResult = null;
+    let cachedTopics = [];
+    let cachedPrecedents = [];
+    let currentVaultTab = "cases";
+    let soundEnabled = localStorage.getItem("legal_sound_on") !== "false";
+
+    // Web Audio API Synthesizer (Zero external audio files required!)
+    const audioCtx = (window.AudioContext || window.webkitAudioContext) ? new (window.AudioContext || window.webkitAudioContext)() : null;
+    function playChime(freq = 520, type = 'sine', duration = 0.12) {
+      if (!soundEnabled || !audioCtx) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) { }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem("legal_sound_on", soundEnabled);
+      const btn = document.getElementById("btn-sound");
+      const lbl = document.getElementById("sound-label");
+      if (soundEnabled) {
+        btn.classList.add("active");
+        lbl.textContent = "Audio On";
+        playChime(640, 'triangle', 0.15);
+        showToast("Audio feedback enabled", "info");
+      } else {
+        btn.classList.remove("active");
+        lbl.textContent = "Audio Off";
+        showToast("Audio muted", "info");
+      }
+    }
+
+    // Interactive Canvas Particles Network Background
+    (function initAmbientCanvas() {
+      const canvas = document.getElementById("ambient-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const particles = [];
+      const count = Math.min(width > 768 ? 45 : 20, 60);
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          radius: Math.random() * 2 + 1
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        const isLight = document.body.getAttribute("data-theme") === "light";
+        const dotColor = isLight ? "rgba(30, 64, 175, 0.22)" : "rgba(96, 165, 250, 0.25)";
+        const lineColor = isLight ? "rgba(30, 64, 175, 0.08)" : "rgba(96, 165, 250, 0.08)";
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = dotColor;
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dx = p.x - p2.x;
+            const dy = p.y - p2.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = lineColor;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    // Toast Notification Dispatcher
+    function showToast(msg, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = `toast toast-${type}`;
+      let icon = '✓';
+      if (type === 'error') icon = '✕';
+      if (type === 'info') icon = 'ℹ';
+      toast.innerHTML = `<span style="font-weight: 800;">${icon}</span> <span>${msg}</span>`;
+      container.appendChild(toast);
+      playChime(type === 'error' ? 240 : 540, 'sine', 0.1);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(20px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    // Theme Management
+    function setTheme(themeName) {
+      document.body.setAttribute("data-theme", themeName);
+      localStorage.setItem("legal_theme", themeName);
+      document.querySelectorAll(".theme-pill").forEach(p => p.classList.remove("active"));
+      const pill = document.getElementById(`pill-${themeName}`);
+      if (pill) pill.classList.add("active");
+      playChime(480, 'sine', 0.08);
+    }
+
+    // View Navigation
+    function navigate(viewName) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add("active");
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      playChime(500, 'triangle', 0.08);
+    }
+
+    // Tab Navigation inside Dashboard
+    function switchSection(sectionId, btn) {
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-tab-btn").forEach(b => b.classList.remove("active"));
+      const sec = document.getElementById(sectionId);
+      if (sec) sec.classList.add("active");
+      if (btn) btn.classList.add("active");
+      playChime(440, 'sine', 0.08);
+    }
+
+    // Set Category Filter
+    function setCategory(cat, el) {
+      selectedCategory = cat;
+      document.querySelectorAll("#category-chips .chip").forEach(c => c.classList.remove("active"));
+      if (el) el.classList.add("active");
+      playChime(520, 'sine', 0.06);
+    }
+
+    // Use Quick Preset Inquiry
+    function usePrompt(text) {
+      const q = document.getElementById("legal-query");
+      q.value = text;
+      q.focus();
+      playChime(560, 'triangle', 0.08);
+    }
+
+    // ==============================================================
+    // CORE LEGAL ANALYSIS
+    // ==============================================================
+    async function handleAnalyzeLegalQuery() {
+      const query = document.getElementById("legal-query").value.trim();
+      if (!query) {
+        showToast("Please enter a legal question or case facts.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btn-analyze");
+      const originalHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span>Grounded Analysis in Progress...</span>`;
+      playChime(600, 'triangle', 0.15);
+
+      try {
+        const payload = {
+          question: query,
+          category: selectedCategory === "All" ? null : selectedCategory,
+          jurisdiction: document.getElementById("jurisdiction-select").value
+        };
+
+        const res = await fetch(`${API_BASE}/ask`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) throw new Error("Server responded with error status " + res.status);
+        const data = await res.json();
+        activeLegalResult = data;
+        activeLegalResult.userQuestion = query;
+
+        renderAnalysisResult(data);
+        showToast("Analysis grounded successfully in central statutes!", "success");
+        playChime(720, 'sine', 0.2);
+      } catch (err) {
+        showToast("Analysis error: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+      }
+    }
+
+    function renderAnalysisResult(data) {
+      const wrapper = document.getElementById("result-wrapper");
+      wrapper.style.display = "block";
+      wrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      document.getElementById("res-cat").textContent = data.category || "General Law";
+
+      const riskEl = document.getElementById("res-risk");
+      riskEl.textContent = `Risk: ${data.risk_level || 'Moderate'}`;
+      riskEl.className = "badge-pill-tag";
+      if (data.risk_level === "Critical" || data.risk_level === "High") riskEl.classList.add("badge-risk-high");
+      else if (data.risk_level === "Low") riskEl.classList.add("badge-risk-low");
+      else riskEl.classList.add("badge-risk-mod");
+
+      document.getElementById("res-limitation").textContent = `Limitation: ${data.limitation_period || '3 Years'}`;
+      document.getElementById("res-simple").textContent = data.simple_explanation || "";
+      document.getElementById("res-answer").textContent = data.answer || "";
+
+      // Important Points
+      const pointsUl = document.getElementById("res-points");
+      pointsUl.innerHTML = "";
+      (data.important_points || []).forEach(pt => {
+        const li = document.createElement("li");
+        li.textContent = pt;
+        pointsUl.appendChild(li);
+      });
+
+      // Steps
+      const stepsOl = document.getElementById("res-steps");
+      stepsOl.innerHTML = "";
+      (data.next_steps || []).forEach(st => {
+        const li = document.createElement("li");
+        li.textContent = st;
+        stepsOl.appendChild(li);
+      });
+
+      // Precedents
+      const precContainer = document.getElementById("res-precedents-container");
+      precContainer.innerHTML = "";
+      const precs = data.relevant_precedents || [];
+      if (precs.length > 0) {
+        document.getElementById("res-precedents-section").style.display = "block";
+        precs.forEach(p => {
+          const div = document.createElement("div");
+          div.className = "precedent-box";
+          div.innerHTML = `
+            <div class="precedent-title">
+              <span>⚖️ ${p.case_name} (${p.year})</span>
+              <span style="font-family: var(--font-mono); font-size: 11.5px; color: var(--gold);">${p.citation}</span>
+            </div>
+            <div class="precedent-ratio"><strong>Ratio:</strong> ${p.ratio}</div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;"><strong>Application:</strong> ${p.practical_application}</div>
+          `;
+          precContainer.appendChild(div);
+        });
+      } else {
+        document.getElementById("res-precedents-section").style.display = "none";
+      }
+
+      // Sources
+      const sourcesDiv = document.getElementById("res-sources");
+      sourcesDiv.innerHTML = "";
+      (data.sources || []).forEach(src => {
+        const span = document.createElement("span");
+        span.className = "source-tag";
+        span.innerHTML = `📜 ${src}`;
+        sourcesDiv.appendChild(span);
+      });
+
+      // Clear follow-up feed
+      document.getElementById("followup-feed").innerHTML = "";
+    }
+
+    // Follow-up consultation question
+    async function sendFollowupQuestion() {
+      const input = document.getElementById("followup-input");
+      const question = input.value.trim();
+      if (!question || !activeLegalResult) return;
+
+      const feed = document.getElementById("followup-feed");
+
+      // Append user bubble
+      const uBubble = document.createElement("div");
+      uBubble.className = "chat-bubble chat-user";
+      uBubble.textContent = question;
+      feed.appendChild(uBubble);
+      input.value = "";
+      playChime(500, 'triangle', 0.08);
+
+      try {
+        const res = await fetch(`${API_BASE}/api/advisor/followup`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            original_query: activeLegalResult.userQuestion || "",
+            original_advice: activeLegalResult.answer || "",
+            followup_query: question,
+            category: activeLegalResult.category
+          })
+        });
+        const data = await res.json();
+
+        // Append advisor bubble
+        const aBubble = document.createElement("div");
+        aBubble.className = "chat-bubble chat-advisor";
+        aBubble.innerHTML = `
+          <div style="font-weight: 700; color: var(--gold); margin-bottom: 6px;">Legal Counsel:</div>
+          <div style="white-space: pre-line;">${data.answer}</div>
+          ${data.key_insights && data.key_insights.length ? `<ul style="padding-left: 18px; margin-top: 8px;">${data.key_insights.map(i => `<li>${i}</li>`).join('')}</ul>` : ''}
+        `;
+        feed.appendChild(aBubble);
+        playChime(620, 'sine', 0.12);
+      } catch (err) {
+        showToast("Error processing follow-up: " + err.message, "error");
+      }
+    }
+
+    // Save analyzed opinion to dossier
+    async function saveCurrentResultToDossier() {
+      if (!activeLegalResult) return;
+      if (!currentAuthToken) {
+        showToast("Please sign in or use 1-Click Demo Login to save to your Dossier.", "info");
+        return;
+      }
+
+      try {
+        const payload = {
+          title: (activeLegalResult.userQuestion || "Legal Opinion").slice(0, 70),
+          category: activeLegalResult.category || "General",
+          question: activeLegalResult.userQuestion || "",
+          answer: activeLegalResult.answer || "",
+          simple_explanation: activeLegalResult.simple_explanation || "",
+          sources: activeLegalResult.sources || [],
+          confidence: activeLegalResult.confidence || 90
+        };
+
+        const res = await fetch(`${API_BASE}/api/cases`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${currentAuthToken}`
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) throw new Error("Save failed");
+        showToast("Case opinion saved to your permanent Vault Dossier!", "success");
+        loadUserDossierData();
+      } catch (err) {
+        showToast("Error saving case: " + err.message, "error");
+      }
+    }
+
+    // Export Result as Markdown
+    function exportResultMarkdown() {
+      if (!activeLegalResult) return;
+      const md = `# AI Legal Advisor PRO - Case Advisory
+**Category:** ${activeLegalResult.category}
+**Risk Level:** ${activeLegalResult.risk_level || 'Moderate'}
+**Statutory Limitation:** ${activeLegalResult.limitation_period || '3 Years'}
+
+## Inquiry
+${activeLegalResult.userQuestion || ''}
+
+## Plain Language Explanation
+${activeLegalResult.simple_explanation || ''}
+
+## Statutory Counsel
+${activeLegalResult.answer || ''}
+
+## Key Safeguards
+${(activeLegalResult.important_points || []).map(p => `- ${p}`).join('\n')}
+
+## Action Steps
+${(activeLegalResult.next_steps || []).map((s, i) => `${i + 1}. ${s}`).join('\n')}
+
+## Applicable Statutes
+${(activeLegalResult.sources || []).map(s => `- ${s}`).join('\n')}
+
+---
+*Generated by AI Legal Advisor PRO (v3.0.0)*
+`;
+      const blob = new Blob([md], { type: "text/markdown" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Legal_Advisory_${Date.now()}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Exported markdown file!", "success");
+    }
+
+    // ==============================================================
+    // LANDMARK PRECEDENTS EXPLORER
+    // ==============================================================
+    async function loadPrecedentsCatalog() {
+      try {
+        const res = await fetch(`${API_BASE}/api/research/precedents`);
+        const data = await res.json();
+        cachedPrecedents = data.precedents || [];
+        document.getElementById("badge-prec").textContent = cachedPrecedents.length;
+        document.getElementById("stat-precedents-count").textContent = cachedPrecedents.length;
+        renderPrecedentsGrid(cachedPrecedents);
+      } catch (e) { }
+    }
+
+    function renderPrecedentsGrid(list) {
+      const container = document.getElementById("precedents-catalog");
+      container.innerHTML = "";
+      list.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "prec-card";
+        card.innerHTML = `
+          <div>
+            <div style="font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 4px;">${p.court} (${p.year})</div>
+            <div class="prec-name">${p.case_name}</div>
+            <div class="prec-cite">${p.citation}</div>
+            <div class="prec-ratio"><strong>Ratio:</strong> ${p.ratio_decidendi}</div>
+          </div>
+          <div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;"><strong>Application:</strong> ${p.practical_application}</div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-secondary btn-sm" onclick="copyCitation('${p.citation.replace(/'/g, "\\'")}')">Copy Citation</button>
+              <button class="btn btn-outline btn-sm" onclick="bookmarkPrecedent('${p.id}', '${p.case_name.replace(/'/g, "\\'")}', '${p.citation}', '${p.category}')">Bookmark</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterPrecedentsList() {
+      const query = document.getElementById("search-precedents").value.toLowerCase();
+      const filtered = cachedPrecedents.filter(p =>
+        p.case_name.toLowerCase().includes(query) ||
+        p.citation.toLowerCase().includes(query) ||
+        p.ratio_decidendi.toLowerCase().includes(query) ||
+        (p.tags || []).some(t => t.toLowerCase().includes(query))
+      );
+      renderPrecedentsGrid(filtered);
+    }
+
+    function copyCitation(cite) {
+      navigator.clipboard.writeText(cite);
+      showToast(`Citation copied: ${cite}`, "info");
+      playChime(680, 'sine', 0.08);
+    }
+
+    async function bookmarkPrecedent(id, name, citation, cat) {
+      if (!currentAuthToken) {
+        showToast("Please sign in or use Demo Login to save bookmarks.", "info");
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/api/research/bookmarks`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${currentAuthToken}`
+          },
+          body: JSON.stringify({
+            item_type: "precedent",
+            item_id: id,
+            title: name,
+            category: cat,
+            citation: citation,
+            snippet: name
+          })
+        });
+        if (res.ok) {
+          showToast("Saved to your research bookmarks!", "success");
+          loadUserDossierData();
+        }
+      } catch (e) {
+        showToast("Error bookmarking", "error");
+      }
+    }
+
+    // ==============================================================
+    // LEGAL CALCULATORS SUITE
+    // ==============================================================
+    function switchCalculator(calcId, btn) {
+      document.querySelectorAll(".calc-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".calc-btn-tab").forEach(b => b.classList.remove("active"));
+      document.getElementById(calcId).classList.add("active");
+      if (btn) btn.classList.add("active");
+      playChime(460, 'sine', 0.08);
+    }
+
+    async function runGratuityCalculation() {
+      const basic = parseFloat(document.getElementById("grat-salary").value) || 0;
+      const years = parseFloat(document.getElementById("grat-years").value) || 0;
+      try {
+        const res = await fetch(`${API_BASE}/api/calculators/gratuity`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ basic_plus_da: basic, completed_years: years })
+        });
+        const data = await res.json();
+        const box = document.getElementById("grat-output");
+        box.style.display = "block";
+        if (data.eligible) {
+          box.innerHTML = `
+            <div style="font-size: 13px; font-weight: 700; color: var(--success); text-transform: uppercase;">Statutory Gratuity Entitlement:</div>
+            <div class="calc-output-val">₹ ${data.gratuity_amount.toLocaleString('en-IN')}</div>
+            <div class="calc-output-sub">
+              • <strong>Formula:</strong> (15 × ₹${basic.toLocaleString('en-IN')} × ${data.tenure_calculated_years} years) ÷ 26<br>
+              • <strong>Tax Exemption:</strong> ${data.tax_exempt_status}<br>
+              • <strong>Payment Deadline:</strong> ${data.payment_deadline}<br>
+              • <strong>Statute:</strong> ${data.statute}
+            </div>
+            <button class="btn btn-secondary btn-sm" style="margin-top: 14px;" onclick="saveCalcToHistory('gratuity', 'Gratuity Estimation for ₹${basic}/mo', {salary: ${basic}, years: ${years}}, ${data.gratuity_amount})">Save to History</button>
+          `;
+        } else {
+          box.innerHTML = `
+            <div style="font-size: 14px; font-weight: 700; color: var(--danger);">Ineligible for Gratuity</div>
+            <div class="calc-output-sub" style="margin-top: 6px;">${data.reason}</div>
+          `;
+        }
+        playChime(640, 'sine', 0.12);
+      } catch (e) {
+        showToast("Calculation error", "error");
+      }
+    }
+
+    async function runChequeBounceCalculation() {
+      const chkDate = document.getElementById("chk-cheque-date").value;
+      const memoDate = document.getElementById("chk-memo-date").value;
+      if (!memoDate) {
+        showToast("Please select the Bank Return Memo date.", "error");
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/api/calculators/cheque-bounce`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ cheque_date: chkDate || memoDate, return_memo_date: memoDate })
+        });
+        const data = await res.json();
+        const box = document.getElementById("chk-output");
+        box.style.display = "block";
+        box.innerHTML = `
+          <div style="font-size: 13px; font-weight: 700; color: var(--gold); text-transform: uppercase;">Mandatory Section 138 NI Act Milestones:</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; font-size: 13.5px;">
+            <div style="background: var(--bg-surface); padding: 12px; border-radius: 8px;">
+              <span style="color: var(--text-muted); font-size: 11.5px; display: block;">1. NOTICE DISPATCH DEADLINE:</span>
+              <strong style="color: var(--danger); font-size: 15px;">${data.statutory_notice_dispatch_deadline}</strong>
+              <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 2px;">(Strict 30 days from Return Memo)</span>
+            </div>
+            <div style="background: var(--bg-surface); padding: 12px; border-radius: 8px;">
+              <span style="color: var(--text-muted); font-size: 11.5px; display: block;">2. 15-DAY CURE PERIOD:</span>
+              <strong>${data.notice_grace_period}</strong>
+              <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 2px;">(Drawer must pay within 15 days)</span>
+            </div>
+            <div style="background: var(--bg-surface); padding: 12px; border-radius: 8px;">
+              <span style="color: var(--text-muted); font-size: 11.5px; display: block;">3. COURT FILING WINDOW:</span>
+              <strong style="color: var(--primary); font-size: 15px;">${data.court_filing_window_start} to ${data.court_filing_deadline}</strong>
+              <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 2px;">(Exact 30-day filing window in Court)</span>
+            </div>
+            <div style="background: var(--bg-surface); padding: 12px; border-radius: 8px;">
+              <span style="color: var(--text-muted); font-size: 11.5px; display: block;">4. INTERIM RELIEF:</span>
+              <span style="font-size: 12.5px;">${data.interim_compensation}</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm" style="margin-top: 14px;" onclick="switchSection('section-drafter', document.querySelectorAll('.nav-tab-btn')[3]); document.getElementById('template-select').value='cheque_bounce'; loadSelectedTemplateForm();">
+            Draft Section 138 Notice Now
+          </button>
+        `;
+        playChime(640, 'sine', 0.12);
+      } catch (e) {
+        showToast("Calculation error", "error");
+      }
+    }
+
+    async function runTenantCalculation() {
+      const rent = parseFloat(document.getElementById("ten-rent").value) || 0;
+      const deposit = parseFloat(document.getElementById("ten-deposit").value) || 0;
+      const unpaid = parseFloat(document.getElementById("ten-unpaid").value) || 0;
+      const given = parseInt(document.getElementById("ten-given").value) || 30;
+      const required = parseInt(document.getElementById("ten-required").value) || 30;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/calculators/tenant-settlement`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            monthly_rent: rent,
+            deposit_paid: deposit,
+            unpaid_bills: unpaid,
+            notice_days_given: given,
+            required_notice_days: required
+          })
+        });
+        const data = await res.json();
+        const box = document.getElementById("ten-output");
+        box.style.display = "block";
+        box.innerHTML = `
+          <div style="font-size: 13px; font-weight: 700; color: var(--success); text-transform: uppercase;">Net Refundable Security Deposit:</div>
+          <div class="calc-output-val">₹ ${data.net_refundable_deposit.toLocaleString('en-IN')}</div>
+          <div class="calc-output-sub">
+            • <strong>Total Deductions:</strong> ₹${data.total_deductions.toLocaleString('en-IN')} (Shortfall: ₹${data.notice_shortfall_deduction}, Bills: ₹${data.unpaid_bills_deduction})<br>
+            • <strong>Refund Window:</strong> ${data.statutory_refund_timeline}<br>
+            • <strong>Statutory Rule:</strong> ${data.wear_and_tear_rule}
+          </div>
+        `;
+        playChime(640, 'sine', 0.12);
+      } catch (e) {
+        showToast("Calculation error", "error");
+      }
+    }
+
+    async function runMactCalculation() {
+      const age = parseInt(document.getElementById("mact-age").value) || 30;
+      const inc = parseFloat(document.getElementById("mact-income").value) || 30000;
+      const dep = parseInt(document.getElementById("mact-dependents").value) || 2;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/calculators/mact-compensation`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ victim_age: age, monthly_income: inc, dependents_count: dep })
+        });
+        const data = await res.json();
+        const box = document.getElementById("mact-output");
+        box.style.display = "block";
+        box.innerHTML = `
+          <div style="font-size: 13px; font-weight: 700; color: var(--gold); text-transform: uppercase;">Estimated MACT Tribunal Compensation Award:</div>
+          <div class="calc-output-val">₹ ${data.estimated_mact_award.toLocaleString('en-IN')}</div>
+          <div class="calc-output-sub">
+            • <strong>Sarla Verma Multiplier Applied:</strong> ${data.multiplier_applied} (for age ${data.victim_age})<br>
+            • <strong>Future Prospects Addition:</strong> +${data.future_prospects_pct}% | <strong>Personal Deduction:</strong> -${data.personal_deduction_pct}%<br>
+            • <strong>Loss of Dependency Total:</strong> ₹${data.total_loss_of_dependency.toLocaleString('en-IN')}<br>
+            • <strong>Conventional Heads (Consortium/Funeral):</strong> ₹${data.conventional_heads_total.toLocaleString('en-IN')}<br>
+            • <strong>Interest:</strong> ${data.interest_rate}
+          </div>
+        `;
+        playChime(640, 'sine', 0.12);
+      } catch (e) {
+        showToast("Calculation error", "error");
+      }
+    }
+
+    async function runPecuniaryCalculation() {
+      const amt = parseFloat(document.getElementById("pec-amount").value) || 0;
+      try {
+        const res = await fetch(`${API_BASE}/api/calculators/pecuniary-jurisdiction`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ claim_amount: amt })
+        });
+        const data = await res.json();
+        const box = document.getElementById("pec-output");
+        box.style.display = "block";
+        box.innerHTML = `
+          <div style="font-size: 13px; font-weight: 700; color: var(--primary); text-transform: uppercase;">Competent Consumer Commission:</div>
+          <div class="calc-output-val" style="font-size: 22px; color: var(--text);">${data.competent_consumer_forum}</div>
+          <div class="calc-output-sub">
+            • <strong>Prescribed Court Fee:</strong> ${data.prescribed_court_fee}<br>
+            • <strong>First Appellate Forum:</strong> ${data.first_appellate_forum}<br>
+            • <strong>Filing Mode:</strong> ${data.filing_mode}
+          </div>
+        `;
+        playChime(640, 'sine', 0.12);
+      } catch (e) {
+        showToast("Calculation error", "error");
+      }
+    }
+
+    async function saveCalcToHistory(type, title, inputs, resVal) {
+      if (!currentAuthToken) {
+        showToast("Please sign in or use Demo Login to save calculation history.", "info");
+        return;
+      }
+      try {
+        await fetch(`${API_BASE}/api/calculators/save`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${currentAuthToken}`
+          },
+          body: JSON.stringify({
+            calc_type: type,
+            title: title,
+            inputs: inputs,
+            result: { val: resVal },
+            summary: `Computed outcome: ₹${resVal}`
+          })
+        });
+        showToast("Calculation stored in your Dossier Vault!", "success");
+        loadUserDossierData();
+      } catch (e) { }
+    }
+
+    // ==============================================================
+    // NOTICE DRAFTER STUDIO
+    // ==============================================================
+    let templatesCatalog = {};
+
+    async function loadTemplatesCatalog() {
+      try {
+        const res = await fetch(`${API_BASE}/api/templates`);
+        templatesCatalog = await res.json();
+        loadSelectedTemplateForm();
+      } catch (e) { }
+    }
+
+    function loadSelectedTemplateForm() {
+      const select = document.getElementById("template-select");
+      const tplId = select.value;
+      const tpl = templatesCatalog[tplId];
+      if (!tpl) return;
+
+      const container = document.getElementById("drafter-form-fields");
+      container.innerHTML = "";
+
+      tpl.fields.forEach(f => {
+        const div = document.createElement("div");
+        div.className = "form-group";
+        div.style.marginBottom = "12px";
+        div.innerHTML = `
+          <label class="form-label" style="font-size: 12.5px;" for="field-${f.name}">${f.label}</label>
+          <input type="text" id="field-${f.name}" class="form-input" style="padding: 9px 12px; font-size: 13px;" placeholder="${f.placeholder}" oninput="renderDraftedDocument()">
+        `;
+        container.appendChild(div);
+      });
+
+      renderDraftedDocument();
+    }
+
+    async function renderDraftedDocument() {
+      const select = document.getElementById("template-select");
+      const tplId = select.value;
+      const tpl = templatesCatalog[tplId];
+      if (!tpl) return;
+
+      const data = {};
+      tpl.fields.forEach(f => {
+        const el = document.getElementById(`field-${f.name}`);
+        if (el) data[f.name] = el.value.trim() || f.placeholder.replace(/^e\.g\.\s*/, '');
+      });
+
+      try {
+        const res = await fetch(`${API_BASE}/api/templates/generate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ template_id: tplId, data: data })
+        });
+        const out = await res.json();
+        document.getElementById("document-preview-box").textContent = out.document_text;
+      } catch (e) { }
+    }
+
+    function copyDraftedDocument() {
+      const text = document.getElementById("document-preview-box").textContent;
+      navigator.clipboard.writeText(text);
+      showToast("Legal notice text copied to clipboard!", "success");
+      playChime(680, 'sine', 0.08);
+    }
+
+    function downloadDraftTxt() {
+      const text = document.getElementById("document-preview-box").textContent;
+      const tplId = document.getElementById("template-select").value;
+      const blob = new Blob([text], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Statutory_Notice_${tplId}_${Date.now()}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Notice downloaded as text file!", "success");
+    }
+
+    async function saveDraftToVault() {
+      if (!currentAuthToken) {
+        showToast("Please sign in or use Demo Login to save drafts.", "info");
+        return;
+      }
+      const select = document.getElementById("template-select");
+      const tplId = select.value;
+      const tpl = templatesCatalog[tplId];
+      const text = document.getElementById("document-preview-box").textContent;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/drafts`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${currentAuthToken}`
+          },
+          body: JSON.stringify({
+            doc_type: tplId,
+            title: tpl ? tpl.title : "Legal Notice",
+            recipient_name: "",
+            full_text: text
+          })
+        });
+        if (res.ok) {
+          showToast("Draft saved to your Dossier Vault!", "success");
+          loadUserDossierData();
+        }
+      } catch (e) {
+        showToast("Error saving draft", "error");
+      }
+    }
+
+    // ==============================================================
+    // STATUTES & TOPICS HUB
+    // ==============================================================
+    async function loadTopicsCatalog() {
+      try {
+        const res = await fetch(`${API_BASE}/topics`);
+        const data = await res.json();
+        cachedTopics = data.full_topics || [];
+        document.getElementById("badge-topics").textContent = cachedTopics.length;
+        document.getElementById("stat-topics-count").textContent = `${cachedTopics.length}+`;
+        renderTopicsGrid(cachedTopics);
+      } catch (e) { }
+    }
+
+    function renderTopicsGrid(list) {
+      const container = document.getElementById("topics-cards-container");
+      container.innerHTML = "";
+      list.forEach(t => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.style.marginBottom = "0";
+        card.style.display = "flex";
+        card.style.flexDirection = "column";
+        card.style.justifyContent = "space-between";
+        card.innerHTML = `
+          <div>
+            <div style="font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 6px;">${t.category}</div>
+            <div style="font-size: 15px; font-weight: 700; margin-bottom: 8px;">${t.question}</div>
+            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px;">${t.simple_explanation || t.answer.slice(0, 150) + '...'}</p>
+          </div>
+          <div>
+            <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px;">
+              ${(t.sources || []).map(s => `<span class="source-tag" style="font-size: 10.5px; padding: 2px 7px;">${s}</span>`).join('')}
+            </div>
+            <button class="btn btn-primary btn-sm" style="width: 100%;" onclick="usePrompt('${t.question.replace(/'/g, "\\'")}'); switchSection('section-advisor', document.querySelectorAll('.nav-tab-btn')[0]);">
+              Analyze This Legal Issue
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterTopicsList() {
+      const q = document.getElementById("search-topics-input").value.toLowerCase();
+      const filtered = cachedTopics.filter(t =>
+        t.question.toLowerCase().includes(q) ||
+        t.category.toLowerCase().includes(q) ||
+        (t.keywords || []).some(k => k.toLowerCase().includes(q))
+      );
+      renderTopicsGrid(filtered);
+    }
+
+    // ==============================================================
+    // CHECKLISTS PROGRESS
+    // ==============================================================
+    function toggleCheckItem(el, group) {
+      const cb = el.querySelector('input[type="checkbox"]');
+      if (event.target !== cb) cb.checked = !cb.checked;
+      el.classList.toggle("done", cb.checked);
+      updateChecklistProgress(group);
+      playChime(cb.checked ? 600 : 360, 'sine', 0.08);
+    }
+
+    function updateChecklistProgress(group) {
+      const card = document.getElementById(`chk-group-${group}`);
+      if (!card) return;
+      const total = card.querySelectorAll('.check-item').length;
+      const done = card.querySelectorAll('.check-item.done').length;
+      const pct = Math.round((done / total) * 100);
+
+      const countSpan = document.getElementById(`chk-${group}-count`);
+      const fillBar = document.getElementById(`chk-${group}-bar`);
+      if (countSpan) countSpan.textContent = `${done} / ${total} (${pct}%)`;
+      if (fillBar) fillBar.style.width = `${pct}%`;
+    }
+
+    // ==============================================================
+    // EMERGENCY HELPLINES
+    // ==============================================================
+    async function loadHelplines() {
+      try {
+        const res = await fetch(`${API_BASE}/helplines`);
+        const data = await res.json();
+        const container = document.getElementById("helplines-container");
+        container.innerHTML = "";
+
+        Object.values(data).forEach(h => {
+          const card = document.createElement("div");
+          card.className = "helpline-card";
+          card.innerHTML = `
+            <div>
+              <div style="font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase;">Direct Emergency Sovereign Line</div>
+              <div style="font-size: 16px; font-weight: 800; margin: 6px 0;">${h.name}</div>
+              <div class="helpline-num">${h.number}</div>
+              <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">${h.action}</p>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <a href="tel:${h.number.split('/')[0].trim()}" class="btn btn-gold btn-sm" style="flex: 1;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                Call Now
+              </a>
+              <a href="${h.portal}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="flex: 1;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Open Portal
+              </a>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      } catch (e) { }
+    }
+
+    // ==============================================================
+    // USER DOSSIER & VAULT
+    // ==============================================================
+    function switchVaultSubTab(tab) {
+      currentVaultTab = tab;
+      ['cases', 'drafts', 'bookmarks', 'calcs'].forEach(t => {
+        const b = document.getElementById(`vault-tab-${t}`);
+        if (b) b.className = t === tab ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
+      });
+      loadUserDossierData();
+      playChime(480, 'sine', 0.08);
+    }
+
+    async function loadUserDossierData() {
+      if (!currentAuthToken) {
+        document.getElementById("vault-content-container").innerHTML = `
+          <div style="text-align: center; padding: 40px 20px; color: var(--text-muted);">
+            <div style="font-size: 36px; margin-bottom: 10px;">🔒</div>
+            <div style="font-weight: 700; font-size: 16px; margin-bottom: 6px;">Dossier Vault Encrypted</div>
+            <p style="font-size: 13.5px; margin-bottom: 16px;">Sign in or click 1-Click Demo Login to unlock your saved cases, drafts & research bookmarks.</p>
+            <button class="btn btn-gold btn-sm" onclick="loginDemoAccount()">1-Click Demo Login (Advocate Alex)</button>
+          </div>
+        `;
+        return;
+      }
+
+      const container = document.getElementById("vault-content-container");
+
+      if (currentVaultTab === "cases") {
+        try {
+          const res = await fetch(`${API_BASE}/api/cases`, {
+            headers: { "Authorization": `Bearer ${currentAuthToken}` }
+          });
+          const cases = await res.json();
+          document.getElementById("badge-saved-cases").textContent = cases.length;
+          document.getElementById("stat-cases-count").textContent = cases.length;
+
+          if (cases.length === 0) {
+            container.innerHTML = `<div style="text-align: center; padding: 30px; color: var(--text-muted);">No saved case opinions in dossier. Analyze an issue and click "Save to Dossier".</div>`;
+            return;
+          }
+
+          container.innerHTML = cases.map(c => `
+            <div class="card" style="margin-bottom: 14px; padding: 18px;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                <div>
+                  <span class="tag-category" style="font-size: 10.5px; padding: 2px 8px; margin-bottom: 6px;">${c.category}</span>
+                  <div style="font-weight: 700; font-size: 16px;">${c.title}</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" style="color: var(--danger);" onclick="deleteDossierCase(${c.id})">Delete</button>
+              </div>
+              <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px;">${c.simple_explanation || c.answer.slice(0, 180) + '...'}</p>
+              <div style="font-size: 11px; color: var(--text-muted);">Saved: ${c.created_at}</div>
+            </div>
+          `).join('');
+        } catch (e) { }
+      } else if (currentVaultTab === "drafts") {
+        try {
+          const res = await fetch(`${API_BASE}/api/drafts`, {
+            headers: { "Authorization": `Bearer ${currentAuthToken}` }
+          });
+          const drafts = await res.json();
+          if (drafts.length === 0) {
+            container.innerHTML = `<div style="text-align: center; padding: 30px; color: var(--text-muted);">No saved notices. Head to Legal Notice Drafter and click "Save Draft".</div>`;
+            return;
+          }
+          container.innerHTML = drafts.map(d => `
+            <div class="card" style="margin-bottom: 14px; padding: 18px;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                <div>
+                  <div style="font-weight: 700; font-size: 16px;">${d.title}</div>
+                  <div style="font-size: 12px; color: var(--gold);">${d.doc_type}</div>
+                </div>
+                <div style="display: flex; gap: 6px;">
+                  <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('${d.full_text.replace(/'/g, "\\'").replace(/\n/g, '\\n')}'); showToast('Copied notice text', 'success');">Copy</button>
+                  <button class="btn btn-secondary btn-sm" style="color: var(--danger);" onclick="deleteDossierDraft(${d.id})">Delete</button>
+                </div>
+              </div>
+              <div style="font-size: 11px; color: var(--text-muted);">Created: ${d.created_at}</div>
+            </div>
+          `).join('');
+        } catch (e) { }
+      } else if (currentVaultTab === "bookmarks") {
+        try {
+          const res = await fetch(`${API_BASE}/api/research/bookmarks`, {
+            headers: { "Authorization": `Bearer ${currentAuthToken}` }
+          });
+          const bms = await res.json();
+          document.getElementById("stat-bookmarks-count").textContent = bms.length;
+          if (bms.length === 0) {
+            container.innerHTML = `<div style="text-align: center; padding: 30px; color: var(--text-muted);">No bookmarked case precedents. Browse the Case Precedents Hub and click "Bookmark".</div>`;
+            return;
+          }
+          container.innerHTML = bms.map(b => `
+            <div class="card" style="margin-bottom: 14px; padding: 18px;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                  <div style="font-weight: 700; font-size: 15px;">⚖️ ${b.title}</div>
+                  <div style="font-size: 12px; color: var(--gold); font-family: var(--font-mono); margin: 4px 0;">${b.citation}</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" style="color: var(--danger);" onclick="deleteDossierBookmark(${b.id})">Remove</button>
+              </div>
+            </div>
+          `).join('');
+        } catch (e) { }
+      } else if (currentVaultTab === "calcs") {
+        try {
+          const res = await fetch(`${API_BASE}/api/calculators/history`, {
+            headers: { "Authorization": `Bearer ${currentAuthToken}` }
+          });
+          const calcs = await res.json();
+          if (calcs.length === 0) {
+            container.innerHTML = `<div style="text-align: center; padding: 30px; color: var(--text-muted);">No saved calculations. Run Gratuity or MACT calculators and click "Save to History".</div>`;
+            return;
+          }
+          container.innerHTML = calcs.map(c => `
+            <div class="card" style="margin-bottom: 14px; padding: 18px;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                  <div style="font-weight: 700; font-size: 15px;">${c.title}</div>
+                  <div style="font-size: 13px; color: var(--gold); margin: 4px 0;">${c.summary}</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" style="color: var(--danger);" onclick="deleteDossierCalc(${c.id})">Delete</button>
+              </div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">Run on: ${c.created_at}</div>
+            </div>
+          `).join('');
+        } catch (e) { }
+      }
+    }
+
+    async function deleteDossierCase(id) {
+      if (!confirm("Are you sure you want to remove this case?")) return;
+      try {
+        await fetch(`${API_BASE}/api/cases/${id}`, {
+          method: "DELETE",
+          headers: { "Authorization": `Bearer ${currentAuthToken}` }
+        });
+        showToast("Case removed from dossier.", "info");
+        loadUserDossierData();
+      } catch (e) { }
+    }
+
+    async function deleteDossierDraft(id) {
+      try {
+        await fetch(`${API_BASE}/api/drafts/${id}`, {
+          method: "DELETE",
+          headers: { "Authorization": `Bearer ${currentAuthToken}` }
+        });
+        showToast("Draft deleted.", "info");
+        loadUserDossierData();
+      } catch (e) { }
+    }
+
+    async function deleteDossierBookmark(id) {
+      try {
+        await fetch(`${API_BASE}/api/research/bookmarks/${id}`, {
+          method: "DELETE",
+          headers: { "Authorization": `Bearer ${currentAuthToken}` }
+        });
+        showToast("Bookmark removed.", "info");
+        loadUserDossierData();
+      } catch (e) { }
+    }
+
+    async function deleteDossierCalc(id) {
+      try {
+        await fetch(`${API_BASE}/api/calculators/${id}`, {
+          method: "DELETE",
+          headers: { "Authorization": `Bearer ${currentAuthToken}` }
+        });
+        showToast("Calculation removed.", "info");
+        loadUserDossierData();
+      } catch (e) { }
+    }
+
+    function exportDossierJson() {
+      if (!currentAuthToken) return;
+      fetch(`${API_BASE}/api/cases`, {
+        headers: { "Authorization": `Bearer ${currentAuthToken}` }
+      }).then(r => r.json()).then(data => {
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `Legal_Dossier_Export_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Dossier exported as JSON archive!", "success");
+      });
+    }
+
+    // ==============================================================
+    // AUTHENTICATION FLOWS
+    // ==============================================================
+    async function handleSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById("signup-name").value.trim();
+      const email = document.getElementById("signup-email").value.trim();
+      const role = document.getElementById("signup-role").value;
+      const pass = document.getElementById("signup-password").value;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/signup`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ full_name: name, email: email, role: role, password: pass })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Signup failed");
+
+        showToast("Account created successfully! Logging you in...", "success");
+
+        // Automatically log in newly created user for instant onboarding
+        try {
+          const signinRes = await fetch(`${API_BASE}/api/auth/signin`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email, password: pass })
+          });
+          if (signinRes.ok) {
+            const signinData = await signinRes.json();
+            setSession(signinData.token, signinData.user);
+            showToast(`Welcome, ${signinData.user.full_name}!`, "success");
+            navigate("dashboard");
+            return;
+          }
+        } catch (_) { }
+
+        navigate("signin");
+      } catch (err) {
+        const msg = (err.message && err.message.toLowerCase().includes("fetch"))
+          ? "Cannot reach server. Please ensure the backend is running at http://127.0.0.1:8005/"
+          : (err.message || "Signup failed");
+        showToast(msg, "error");
+      }
+    }
+
+    async function handleSignin(e) {
+      e.preventDefault();
+      const email = document.getElementById("signin-email").value.trim();
+      const pass = document.getElementById("signin-password").value;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/signin`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email, password: pass })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Authentication failed");
+
+        setSession(data.token, data.user);
+        showToast(`Welcome back, ${data.user.full_name}!`, "success");
+        navigate("dashboard");
+      } catch (err) {
+        const msg = (err.message && err.message.toLowerCase().includes("fetch"))
+          ? "Cannot reach server. Please ensure the backend is running at http://127.0.0.1:8005/"
+          : (err.message || "Authentication failed");
+        showToast(msg, "error");
+      }
+    }
+
+    async function loginDemoAccount() {
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/signin`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: "demo@legaladvisor.ai", password: "Password@123" })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          setSession(data.token, data.user);
+          showToast("Signed in as Advocate Alex (Demo Account)", "success");
+          navigate("dashboard");
+        }
+      } catch (e) {
+        showToast("Demo sign in error", "error");
+      }
+    }
+
+    function setSession(token, user) {
+      currentAuthToken = token;
+      currentUser = user;
+      localStorage.setItem("legal_advisor_token", token);
+      updateAuthUI();
+      loadUserDossierData();
+      loadAuditLogs();
+    }
+
+    function updateAuthUI() {
+      const authLinks = document.getElementById("nav-auth-links");
+      const userProfile = document.getElementById("nav-user-profile");
+      if (currentAuthToken && currentUser) {
+        authLinks.style.display = "none";
+        userProfile.style.display = "flex";
+        document.getElementById("user-display-name").textContent = currentUser.full_name;
+        document.getElementById("user-avatar").textContent = currentUser.full_name.charAt(0);
+        document.getElementById("dash-user-name").textContent = currentUser.full_name;
+        document.getElementById("dash-user-role").textContent = `Role: ${currentUser.role} • 256-bit PBKDF2 Session Active`;
+      } else {
+        authLinks.style.display = "flex";
+        userProfile.style.display = "none";
+        document.getElementById("dash-user-name").textContent = "Advocate Alex";
+      }
+    }
+
+    async function handleLogout() {
+      if (currentAuthToken) {
+        try {
+          await fetch(`${API_BASE}/api/auth/logout`, {
+            method: "POST",
+            headers: { "Authorization": `Bearer ${currentAuthToken}` }
+          });
+        } catch (e) { }
+      }
+      currentAuthToken = "";
+      currentUser = null;
+      localStorage.removeItem("legal_advisor_token");
+      updateAuthUI();
+      showToast("Signed out successfully.", "info");
+      navigate("signin");
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      if (!currentAuthToken) return;
+      const curr = document.getElementById("curr-pass").value;
+      const newP = document.getElementById("new-pass").value;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/change-password`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${currentAuthToken}`
+          },
+          body: JSON.stringify({ current_password: curr, new_password: newP })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Password change failed");
+        showToast("Password updated with PBKDF2 cryptographic hashing!", "success");
+        document.getElementById("curr-pass").value = "";
+        document.getElementById("new-pass").value = "";
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    async function loadAuditLogs() {
+      if (!currentAuthToken) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/audit-logs`, {
+          headers: { "Authorization": `Bearer ${currentAuthToken}` }
+        });
+        const logs = await res.json();
+        const container = document.getElementById("audit-logs-container");
+        if (logs.length === 0) {
+          container.innerHTML = `<div style="font-size: 13px; color: var(--text-muted);">No security events recorded.</div>`;
+          return;
+        }
+        container.innerHTML = logs.map(l => `
+          <div style="font-size: 12.5px; border-bottom: 1px solid var(--border); padding: 8px 0; display: flex; justify-content: space-between;">
+            <div><strong>${l.action}</strong>: <span style="color: var(--text-muted);">${l.details || ''}</span></div>
+            <div style="font-family: var(--font-mono); color: var(--text-muted); font-size: 11px;">${l.created_at}</div>
+          </div>
+        `).join('');
+      } catch (e) { }
+    }
+
+    // Verify session on page load
+    async function checkActiveSession() {
+      if (!currentAuthToken) {
+        navigate("dashboard");
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/me`, {
+          headers: { "Authorization": `Bearer ${currentAuthToken}` }
+        });
+        if (res.ok) {
+          currentUser = await res.json();
+          updateAuthUI();
+          loadUserDossierData();
+          loadAuditLogs();
+          navigate("dashboard");
+        } else {
+          currentAuthToken = "";
+          localStorage.removeItem("legal_advisor_token");
+          navigate("dashboard");
+        }
+      } catch (e) {
+        navigate("dashboard");
+      }
+    }
+
+    // ==============================================================
+    // INITIALIZATION
+    // ==============================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedTheme = localStorage.getItem("legal_theme") || "dark";
+      setTheme(savedTheme);
+
+      // Default Cheque Calculator dates
+      const now = new Date();
+      const pad = n => n < 10 ? '0' + n : n;
+      const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      const memoEl = document.getElementById("chk-memo-date");
+      const chkEl = document.getElementById("chk-cheque-date");
+      if (memoEl) memoEl.value = todayStr;
+      if (chkEl) chkEl.value = todayStr;
+
+      loadPrecedentsCatalog();
+      loadTopicsCatalog();
+      loadTemplatesCatalog();
+      loadHelplines();
+      checkActiveSession();
+    });
+  </script>
+</body>
+
+</html>

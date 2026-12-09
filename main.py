@@ -44,11 +44,21 @@ INDEX_HTML_PATH = os.path.join(TEMPLATES_DIR, "index.html")
 
 
 def get_html_interface() -> str:
-    """Read the latest HTML interface from the templates folder."""
-    if os.path.exists(INDEX_HTML_PATH):
-        with open(INDEX_HTML_PATH, "r", encoding="utf-8") as f:
-            return f.read()
-    return "<h1>AI Legal Advisor Interface</h1><p>Template not found.</p>"
+    """Read the latest HTML interface from disk, with embedded fallback for serverless bundlers."""
+    candidate_paths = [
+        INDEX_HTML_PATH,
+        os.path.join(os.getcwd(), "templates", "index.html"),
+    ]
+    for path in candidate_paths:
+        if os.path.exists(path):
+            with open(path, "r", encoding="utf-8") as f:
+                return f.read()
+
+    try:
+        from ui_bundle import get_embedded_html
+        return get_embedded_html()
+    except Exception:
+        return "<h1>AI Legal Advisor Interface</h1><p>Template not found.</p>"
 
 
 # -------------------------------------------------------------

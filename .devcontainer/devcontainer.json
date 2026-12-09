@@ -1,0 +1,13 @@
+{
+  "name": "AI Legal Advisor PRO",
+  "image": "mcr.microsoft.com/devcontainers/python:3.10",
+  "postCreateCommand": "pip install -r requirements.txt",
+  "forwardPorts": [8005],
+  "portsAttributes": {
+    "8005": {
+      "label": "AI Legal Advisor PRO Web UI",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postStartCommand": "nohup python -m uvicorn main:app --host 0.0.0.0 --port 8005 > /tmp/uvicorn.log 2>&1 &"
+}

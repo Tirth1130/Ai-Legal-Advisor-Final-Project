@@ -49,3 +49,6 @@ Thumbs.db
 # Temporary / duplicate / archive files
 simple-ai-legal-advisor-backend/
 *.zip
+
+.vercel
+.env*

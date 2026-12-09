@@ -10,10 +10,21 @@
 
 ---
 
-## 🚀 Quick Start (Run Locally in Your Browser)
+## 🌐 Live Public Website (Works Immediately — No Setup Required)
+
+Anyone can open and use the live deployed app directly in any browser:
+- 🚀 **Live Web App:** **[https://ai-legal-advisor-pro.vercel.app/](https://ai-legal-advisor-pro.vercel.app/)**
+- 📚 **Interactive Swagger API Docs:** [https://ai-legal-advisor-pro.vercel.app/docs](https://ai-legal-advisor-pro.vercel.app/docs)
+- 🔍 **Live Health Check:** [https://ai-legal-advisor-pro.vercel.app/status](https://ai-legal-advisor-pro.vercel.app/status)
+
+---
+
+## 🚀 Quick Start (Run Locally on Your Own PC)
+
+> **Note:** Localhost URLs (`127.0.0.1:8005`) only open **after** you start the local server on your computer using one of the steps below. For instant online access without downloading anything, use the [Live Web App](https://ai-legal-advisor-pro.vercel.app/) above.
 
 ### Option 1: One-Click Launch (Windows)
-Simply double-click:
+Download or extract the project, then double-click:
 ```bat
 run.bat
 ```
@@ -21,17 +32,16 @@ run.bat
 ```powershell
 .\run.ps1
 ```
-The script will automatically detect Python, verify dependencies, free port `8005`, and open your default browser directly to:
-👉 **https://ai-legal-advisor-pro.vercel.app/**
+The script automatically detects Python, verifies dependencies, frees port `8005`, and opens your browser to `http://127.0.0.1:8005/`.
 
 ---
 
 ### Option 2: Command Line (Cross-Platform)
 
-1. **Clone the repository:**
+1. **Clone or download the repository:**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/simple-ai-legal-advisor.git
-   cd simple-ai-legal-advisor
+   git clone https://github.com/Tirth1130/Ai-Legal-Advisor-Final-Project.git
+   cd Ai-Legal-Advisor-Final-Project
    ```
 
 2. **Install dependencies:**
@@ -44,10 +54,10 @@ The script will automatically detect Python, verify dependencies, free port `800
    python -m uvicorn main:app --host 127.0.0.1 --port 8005 --reload
    ```
 
-4. **Open in your browser:**
-   - 🌐 **Web Interface:** [http://127.0.0.1:8005/](http://127.0.0.1:8005/)
-   - 📚 **Interactive Swagger API Docs:** [http://127.0.0.1:8005/docs](http://127.0.0.1:8005/docs)
-   - 🔍 **System Health Status:** [http://127.0.0.1:8005/status](http://127.0.0.1:8005/status)
+4. **Once the server is running, open in your browser:**
+   - 🌐 **Web Interface:** `http://127.0.0.1:8005/`
+   - 📚 **Interactive Swagger API Docs:** `http://127.0.0.1:8005/docs`
+   - 🔍 **System Health Status:** `http://127.0.0.1:8005/status`
 
 ---
 
