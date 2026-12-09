@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.vscode/
+.git/
+screenshots/
+simple-ai-legal-advisor-backend/
+*.zip
+*.bat
+*.ps1
+*.png
+legal_advisor.db
+build_presentation.py
+capture_screens.py
+generate_diagrams.py
+test_pptx.py
